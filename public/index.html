@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>潮汐 · 个人对话</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/markdown.js"></script>
+    <link rel="modulepreload" href="/app.js" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <section class="access" id="access" hidden>
+      <div class="access-sheet">
+        <div class="access-print" aria-hidden="true"></div>
+        <div class="access-main">
+          <div class="brand"><img src="/mark.svg" width="34" height="34" alt="" /><strong>潮汐</strong><span lang="en">Tide</span></div>
+          <form class="access-card" id="loginForm">
+            <h1>登录潮汐</h1>
+            <label for="password">个人访问密码</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <p id="loginError" class="error" role="status"></p>
+            <button class="primary" type="submit">进入对话<i data-icon="arrow"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <div id="desk" class="desk" hidden>
+      <button id="shade" aria-label="关闭侧栏" class="shade" hidden></button>
+      <aside id="rail" aria-label="工作区侧栏">
+        <div class="rail-head">
+          <div class="brand"><img src="/mark.svg" width="31" height="31" alt="" /><strong>潮汐</strong><span lang="en">Tide</span></div>
+          <button class="icon fold" data-icon="panel" title="收起侧栏" aria-controls="rail" aria-label="收起侧栏"></button>
+        </div>
+        <button id="new" class="new" title="新对话 (Alt+N)" aria-keyshortcuts="Alt+N"><i data-icon="compose"></i>新对话<kbd>Alt N</kbd></button>
+        <button id="findThread" class="find-thread" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><i data-icon="search"></i>搜索对话<kbd>Ctrl K</kbd></button>
+          <button id="libraryOpen" class="workspace-open" aria-controls="libraryPane"><i data-icon="book"></i>知识图书馆<span id="libraryMountBadge" class="lib-nav-badge" hidden></span><i class="tail" data-icon="chevron"></i></button>
+        <button id="workspaceOpen" class="workspace-open" aria-controls="projectDialog"><i data-icon="tools"></i>文件工作区</button>
+        <div class="rail-label recent-label">最近对话</div>
+        <div id="history" class="history" aria-label="潮汐 对话历史"></div>
+        <footer class="rail-foot">
+          <span class="avatar"><i data-icon="person"></i></span><span>个人空间</span>
+          <button id="theme" class="icon" title="切换明暗主题" aria-label="切换明暗主题" data-icon="sun"></button>
+          <button id="logout" class="icon" title="退出网站" aria-label="退出网站" data-icon="logout"></button>
+        </footer>
+      </aside>
+      <main>
+        <header class="top">
+          <button class="icon unfold" data-icon="panel" title="展开侧栏" aria-label="展开侧栏" aria-controls="rail"></button>
+          <button class="mode-switch" id="changeMode" aria-haspopup="dialog" title="选择模型">
+            <i id="modeIcon" data-icon="bubble"></i><span id="modeTitle">潮汐</span><i class="down" data-icon="chevron"></i>
+          </button>
+          <span id="modeDetail"></span>
+          <div class="thread-tools">
+            <button id="outlineOpen" class="top-control" hidden aria-label="对话目录" aria-haspopup="dialog" title="对话目录"><i data-icon="list"></i><span>目录</span></button>
+            <button id="summarizeQuick" class="top-control desktop-tool" hidden title="压缩当前对话为摘要并开启新对话"><i data-icon="summarize"></i><span>总结新开</span></button>
+            <button id="focusQuick" class="icon desktop-tool" hidden aria-label="专注阅读" title="专注阅读 (Alt+R)" data-icon="expand"></button>
+            <button id="exportQuick" class="icon desktop-tool" hidden aria-label="导出 Markdown" title="导出 Markdown" data-icon="download"></button>
+            <button id="exitFocus" class="top-control" hidden><i data-icon="collapse"></i>退出专注</button>
+            <button class="icon mobile-more" id="openMore" data-icon="more" aria-controls="moreMenu" aria-expanded="false" aria-label="更多操作" title="更多操作"></button>
+            <button id="quickNew" class="icon" title="新对话" aria-label="新对话" data-icon="compose"></button>
+          </div>
+        </header>
+        <section id="work" class="work idle" aria-label="潮汐 对话">
+          <div id="scroll" class="scroll">
+            <button id="earlierMessages" class="history-page" type="button" aria-controls="messages" hidden></button>
+            <div id="messages" class="messages"></div>
+            <button id="laterMessages" class="history-page" type="button" aria-controls="messages" hidden></button>
+          </div>
+          <div class="compose-area">
+            <div class="start-pane">
+              <div id="welcome" class="welcome">
+                <div class="tide-print" aria-hidden="true"></div>
+                <h1 id="welcomeTitle">今天，<br />想聊<span class="wide-word">些</span>什么<span class="question">？</span></h1>
+              </div>
+              <button id="resume" class="resume" hidden><i data-icon="history"></i>继续上次<span id="resumeTitle"></span><i data-icon="upRight"></i></button>
+            </div>
+            <div class="dock">
+              <button id="jumpLatest" type="button" class="jump-latest" hidden><i data-icon="downArrow"></i>回到最新</button>
+              <form id="compose" class="compose">
+                <div id="webStatus" class="web-status" role="status" hidden>
+                  <strong id="webStatusTitle"></strong><span id="webStatusHint"></span>
+                </div>
+                <div id="agentHint" class="web-status" role="status" hidden></div>
+                <div id="mountPopover" class="mount-popover" hidden role="listbox" aria-label="快速挂载知识库资料"></div>
+                <div id="mountBar" class="mount-bar" aria-label="当前对话已挂载信息" hidden></div>
+                <div id="draftRefs" class="ref-list" aria-label="待发送的资料引用" hidden></div>
+                <div id="draftPastes" class="ref-list" aria-label="粘贴的长文本" hidden></div>
+                <div id="draftImages" class="draft-images" aria-label="待发送的图片" hidden></div>
+                <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
+                <label class="sr" for="prompt">输入消息</label>
+                <div class="prompt-line">
+                  <textarea id="prompt" placeholder="写下你的问题…" rows="1" autocomplete="off"></textarea>
+                  <div id="prediction" hidden>
+                    <button id="acceptPrediction" type="button" aria-keyshortcuts="Tab" title="填入草稿，按 Tab 采纳">
+                      <span id="predictionText"></span><kbd aria-hidden="true">Tab</kbd><span class="tap-hint">填入</span>
+                    </button>
+                    <button id="dismissPrediction" type="button" class="icon" data-icon="close" aria-label="忽略预回复" aria-keyshortcuts="Escape" title="忽略预回复 (Esc)"></button>
+                  </div>
+                </div>
+                <span class="sr" role="status" id="predictionHint"></span>
+                <div class="compose-tools">
+                  <button id="addContent" type="button" class="icon" data-icon="plus" aria-label="附件与设置" aria-controls="addMenu" aria-expanded="false" title="附件与设置"></button>
+                  <button id="openMount" type="button" class="picker mount-trigger" aria-haspopup="listbox" aria-expanded="false" title="挂载图书馆资料（或在输入框敲 @ 呼出）"><span>@ 挂载</span><span id="mountCount" class="mount-count" hidden></span></button>
+                  <button type="button" id="pickModel" class="picker" aria-haspopup="dialog" aria-keyshortcuts="Alt+M"><span id="modelName">选择模型</span><i class="down" data-icon="chevron"></i></button>
+                  <button type="button" id="pickEffort" class="picker effort" aria-haspopup="dialog"><i data-icon="sliders"></i><span id="effortName">思考 · 默认</span><i class="down" data-icon="chevron"></i></button>
+                  <button id="send" class="send" type="submit" title="发送消息" aria-label="发送消息" disabled><i data-icon="send"></i></button>
+                  <button id="copyDraft" class="picker" type="button" hidden>复制草稿</button>
+                  <div id="webActions" class="web-actions" hidden>
+                    <button id="refreshConnection" type="button">检查连接</button>
+                  </div>
+                </div>
+              </form>
+              <div id="dockTelemetry" class="dock-telemetry" hidden>
+                <button id="dockContextBtn" type="button" class="dock-stat dock-ctx" hidden aria-haspopup="dialog" title="点击查看上下文与用量明细">
+                  <span class="dock-ctx-bar" aria-hidden="true"><span id="dockContextFill" class="dock-ctx-fill"></span></span>
+                  <span id="dockContextText"></span>
+                </button>
+                <button id="dockQuotaBtn" type="button" class="dock-stat dock-quota" hidden aria-haspopup="dialog" title="点击查看额度与计费明细"></button>
+              </div>
+              <p id="notice" class="error" role="status"></p>
+            </div>
+          </div>
+        </section>
+        <section id="libraryPane" class="library-pane" aria-label="知识图书馆" hidden></section>
+      </main>
+      <div id="addMenu" class="flyout" hidden>
+        <button id="attachSource"><i data-icon="clip"></i>引用工作区资料</button>
+        <button id="attachImage"><i data-icon="image"></i>上传图片</button>
+        <button id="togglePrediction" type="button" role="switch" aria-checked="true"><i data-icon="sparkle"></i>输入框预回复<span class="env-switch" aria-hidden="true"><i></i></span></button>
+      </div>
+      <div id="moreMenu" class="flyout" hidden>
+        <button id="outlineMobile" hidden><i data-icon="list"></i>对话目录</button>
+        <button id="focusMode" hidden aria-keyshortcuts="Alt+R"><i data-icon="expand"></i>专注阅读<kbd>Alt R</kbd></button>
+        <button id="contextOpen"><i data-icon="meter"></i>上下文与用量<span id="contextPercent"></span></button>
+        <button id="startSearch"><i data-icon="search"></i>搜索对话</button>
+        <button id="summarizeThread" title="压缩当前对话为摘要并开启新对话" hidden><i data-icon="summarize"></i><span>总结新开</span></button>
+        <button id="exportThread" hidden><i data-icon="download"></i>导出 Markdown</button>
+      </div>
+      <dialog id="outlineDialog" aria-labelledby="outlineTitle">
+        <header><h2 id="outlineTitle">对话目录</h2><button class="icon" data-close data-icon="close" aria-label="关闭目录"></button></header>
+        <div class="search-wrap"><i data-icon="search"></i><input type="search" id="outlineQuery" placeholder="查找本次对话中的提问" aria-label="查找提问"/></div>
+        <div id="outlineList"></div>
+      </dialog>
+      <dialog id="contextDialog" aria-labelledby="usageTitle">
+        <header><h2 id="usageTitle">上下文与用量</h2><button class="icon" data-close data-icon="close" aria-label="关闭用量"></button></header>
+        <div id="composeMeta" class="compose-meta" hidden>
+                <span id="contextMeter" class="meta-item" hidden><span class="meta-bar" aria-hidden="true"><i id="contextFill"></i></span><span id="contextText"></span></span>
+                <span id="creditText" class="meta-item meta-credit" hidden></span>
+        </div>
+        <div id="quotaInfo" hidden></div>
+        <div id="contextRefs"></div>
+        <button id="contextMemory" class="workspace-open"><i data-icon="layers"></i>管理知识笔记</button>
+      </dialog>
+      <dialog id="chooser" aria-labelledby="choiceTitle">
+        <header><h2 id="choiceTitle"></h2><button class="icon close-choice" data-icon="close" aria-label="关闭"></button></header>
+        <div class="search-wrap" id="searchWrap"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索模型名称或 ID" aria-label="搜索模型" /></div>
+        <div id="modelTabs" class="model-tabs" role="tablist" aria-label="模型筛选" hidden></div>
+        <div id="choices" class="choices"></div>
+      </dialog>
+      <dialog id="threadDialog" aria-labelledby="threadTitle">
+        <header><h2 id="threadTitle">搜索对话</h2><button id="threadClose" class="icon" data-icon="close" aria-label="关闭搜索"></button></header>
+        <div class="search-wrap"><i data-icon="search"></i><input id="threadTerm" type="search" maxlength="300" placeholder="搜索标题或消息正文" aria-label="搜索服务器对话" autocomplete="off" /></div>
+        <p id="threadInfo" class="project-info" role="status"></p>
+        <div id="threadHits" class="thread-hits"></div>
+        <button id="searchArchive" class="search-archive"><i data-icon="book"></i>在参考资料中查找<i data-icon="arrow"></i></button>
+      </dialog>
+      <dialog id="projectDialog" aria-labelledby="projectTitle">
+        <header><h2 id="projectTitle">文件工作区</h2>
+          <button id="projectLayout" class="top-control" title="切换分栏与浮窗"></button>
+          <button id="projectClose" class="icon" data-icon="close" aria-label="关闭工作区"></button>
+        </header>
+        <nav class="project-tabs" aria-label="工作区内容">
+          <button data-project-tab="source">参考资料</button><button data-project-tab="work">工作文件</button>
+        </nav>
+        <div id="projectSearchWrap" class="search-wrap project-search"><i data-icon="search"></i><input id="projectTerm" type="search" placeholder="搜索文件名或正文" aria-label="在当前工作区分类内搜索" maxlength="300" autocomplete="off" /></div>
+        <p id="projectInfo" class="project-info" role="status"></p>
+        <div id="projectContent" class="project-content"></div>
+      </dialog>
+    </div>
+  </body>
+</html>
